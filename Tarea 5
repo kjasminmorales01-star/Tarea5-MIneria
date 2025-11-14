@@ -1,0 +1,29 @@
+library(readxl)
+install.packages("rpart")
+install.packages("rpart.plot")
+
+library(rpart)
+library(rpart.plot)
+
+data <- read_excel("C:\\Users\\kjasm\\Downloads\\base-de-datos-violencia-intrafamiliar-ano-2024_v3.xlsx")
+
+data.frame(1:ncol(data), colnames(data))
+
+arbol <- rpart( VIC_SEXO ~ 
+                  VIC_EDAD +
+                  AGR_SEXO +
+                  VIC_ESCOLARIDAD,
+                data = data, method = "class"
+)
+rpart.plot(arbol, type = 2, extra =0, under = TRUE, fallen.leaves =TRUE, box.palette ="BuGn",
+           main ="Sexo de la victima", cex = 0.5
+           )
+
+persona <- data.frame(
+  VIC_EDAD = c(31),
+  AGR_SEXO = c(1),
+  VIC_ESCOLARIDAD = c(25)
+)           
+
+result <- predict(arbol, persona, type = "prob")
+result
